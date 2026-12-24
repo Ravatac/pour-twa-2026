@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F0D">
+<meta name="robots" content="noindex, nofollow">
+<title>Pour Leya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0A0F0D; --surface:#111A16; --gold:#D9B77A; --fir:#5E7F6B; --line:rgba(242,240,236,.08); --line-strong:rgba(242,240,236,.2);
+  --text:#F2F0EC; --muted:#98A099; --accent:#8F2D3E; --frost:#C8D0DC;
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gutter:clamp(22px,6vw,80px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh;height:100svh}
+::selection{background:var(--accent);color:var(--text)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:1px solid var(--frost);outline-offset:4px}
+h1,h2,h3{font-weight:300}
+
+/* Ambiance : neige + grain */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.mono{font:400 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+
+/* 1. Rideau */
+.curtain{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  transition:opacity .9s var(--ease),transform 1.2s var(--ease),visibility 0s linear 1.2s}
+.curtain h1{font-family:var(--serif);font-size:clamp(52px,13vw,96px);line-height:1;margin:22px 0 44px;letter-spacing:-.01em}
+.open-btn{min-width:168px;min-height:52px;padding:0 36px;border:1px solid var(--line-strong);border-radius:2px;
+  font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;transition:border-color .4s,background-color .4s}
+.open-btn:hover{border-color:var(--frost);background:rgba(200,208,220,.05)}
+.curtain.gone{opacity:0;transform:translateY(-6vh);visibility:hidden;pointer-events:none}
+
+#site{position:relative;z-index:1;opacity:0;transition:opacity 1.4s var(--ease) .35s}
+#site.visible{opacity:1}
+
+/* 2. Hero */
+.hero{min-height:92vh;min-height:92svh;display:flex;flex-direction:column;padding-block:28px 24px}
+.hero-top{display:flex;justify-content:space-between;gap:16px}
+.hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:56px}
+.hero h2{font-family:var(--serif);font-size:clamp(60px,15.5vw,184px);line-height:.92;letter-spacing:-.025em}
+.hero h2 span,.hero h2 em{display:block}
+.hero h2 em{font-style:italic;padding-left:.7em;margin-top:.04em}
+.hero p{max-width:30ch;margin-top:44px;color:var(--muted);font-size:16px}
+.hero p::before{content:"";display:block;width:36px;height:1px;background:var(--accent);margin-bottom:20px}
+.scroll{align-self:center;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:64px;min-height:44px;text-decoration:none}
+.scroll i{display:block;width:1px;height:44px;background:var(--line-strong);position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;left:0;top:0;width:1px;height:16px;background:var(--frost);animation:drop 2.8s var(--ease) infinite}
+@keyframes drop{from{transform:translateY(-16px)}to{transform:translateY(44px)}}
+
+/* Sections */
+section{padding-block:clamp(88px,13vw,168px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.label{display:flex;align-items:center;gap:14px}
+.label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 3. Le mot */
+.letter{max-width:60ch;background:var(--surface);border:1px solid var(--line);border-top-color:var(--line-strong);border-radius:4px;padding:36px 26px 34px}
+.letter .greet{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.2;margin-bottom:24px}
+.letter p+p{margin-top:18px}
+.letter .sign{margin-top:36px;text-align:right;font-family:var(--serif);font-style:italic;font-size:28px}
+
+/* 4. Liste */
+.list{list-style:none;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px;padding:30px 0;border-bottom:1px solid var(--line);transition:border-color .5s}
+.list .idx{padding-top:9px}
+.list h3{font-family:var(--serif);font-size:clamp(28px,4vw,36px);line-height:1.2;margin-bottom:6px}
+.list p{color:var(--muted);max-width:48ch}
+.list .shift{transition:transform .6s var(--ease)}
+@media (hover:hover){
+  .list li:hover{border-bottom-color:rgba(143,45,62,.75)}
+  .list li:hover .shift{transform:translateX(6px)}
+}
+
+/* 5. Billets */
+.intro{font-family:var(--serif);font-style:italic;font-size:clamp(26px,4vw,36px);line-height:1.3;max-width:26ch;margin-bottom:44px}
+.tickets{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.ticket{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:4px;transition:border-color .6s var(--ease),transform .6s var(--ease)}
+.ticket-head{display:flex;justify-content:space-between;gap:12px;padding:18px 22px 0}
+.ticket-body{flex:1;padding:26px 22px 28px}
+.ticket h3{font-family:var(--serif);font-size:32px;line-height:1.15;margin-bottom:10px}
+.ticket p{color:var(--muted);font-size:15px}
+.tear{position:relative;border-top:1px dashed var(--line-strong);margin:0 14px}
+.tear::before,.tear::after{content:"";position:absolute;top:-8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tear::before{left:-22px;clip-path:inset(0 0 0 50%)}
+.tear::after{right:-22px;clip-path:inset(0 50% 0 0)}
+.keep{width:100%;min-height:62px;padding:14px 22px;text-align:left;font:400 11px/1.7 var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:color .4s,background-color .4s}
+.keep:hover{background:rgba(242,240,236,.03)}
+.ticket.on{border-color:var(--accent)}
+.ticket.on .tear{border-top-color:var(--accent)}
+.ticket.on .keep{background:rgba(143,45,62,.16);color:var(--frost)}
+@media (hover:hover){.ticket:hover{transform:translateY(-3px);border-color:var(--line-strong)}.ticket.on:hover{border-color:var(--accent)}}
+.hint{margin-top:22px}
+
+/* 6. P.S. + footer */
+.ps{max-width:640px;margin:0 auto;text-align:center}
+.ps p{font-family:var(--serif);font-size:clamp(26px,4.4vw,36px);line-height:1.4;margin-top:26px}
+footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px}
+footer .bye{font-family:var(--serif);font-style:italic;font-size:26px}
+footer .heart{color:var(--frost);font-style:normal;font-size:18px;margin-left:6px}
+
+/* Ambiance de Noël */
+body{background-image:radial-gradient(120% 60% at 50% 0,rgba(217,183,122,.09),transparent 70%)}
+.garland{display:block;width:100%;height:96px;pointer-events:none;overflow:visible}
+.curtain .garland{position:absolute;top:env(safe-area-inset-top,0px);left:0}
+.hero .garland-box{margin:0 calc(-1 * var(--gutter));}
+.bulb{fill:var(--gold);animation:breathe 4.5s ease-in-out infinite}
+.halo{fill:url(#warm);animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.45}}
+.sprig{display:block;width:150px;height:56px;margin:0 auto;fill:none;stroke:var(--fir);stroke-width:1.25;stroke-linecap:round}
+.curtain h1{margin-bottom:20px}
+.curtain .sprig{margin-bottom:30px}
+.hero h2 em,.letter .greet,.letter .sign,.intro{color:var(--gold)}
+.label{color:var(--gold)}
+.letter{position:relative;border-top:2px solid var(--accent)}
+.letter::before{content:"";position:absolute;top:0;bottom:0;right:28px;width:8px;border-inline:1px solid rgba(143,45,62,.55);pointer-events:none}
+.letter>*{position:relative}
+.letter p:not(.greet):not(.sign){padding-right:30px}
+.letter .sign{padding-right:34px}
+.ticket{border-top:2px solid var(--accent)}
+.ps .sprig{margin-bottom:24px}
+
+/* Bonshommes de neige */
+.snowman{display:block;width:86px;height:auto;overflow:visible;pointer-events:none}
+.snowman .body{transform-origin:60px 160px;animation:sway 5s ease-in-out infinite}
+.pair{display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.pair>:last-child .snowman{transform:scaleX(-1)}
+.pair>:last-child .body{animation-delay:-2.5s}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.curtain .pair{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.hero{position:relative}
+.hero .pair{position:absolute;left:12px;right:12px;bottom:16px}
+.hero .scroll{position:relative}
+.hero-main{padding-bottom:120px}
+.end{margin-top:56px}
+.sides{display:none}
+@media (min-width:1280px){
+  .sides{display:flex;position:fixed;left:28px;right:28px;bottom:20px;z-index:2;opacity:0;transition:opacity 1.2s}
+  #site.visible .sides{opacity:1}
+  .sides .snowman{width:128px}
+  .hero .pair{display:none}
+  .curtain .snowman{width:150px}
+}
+
+/* Apparitions au scroll (activées seulement si le JS tourne) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.ticket.reveal.in{transition:opacity 1s var(--ease),transform .6s var(--ease),border-color .6s var(--ease)}
+
+@media (min-width:700px){
+  .tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .letter{padding:64px 68px 56px}
+}
+@media (min-width:980px){
+  .grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}
+  .label{align-self:start;position:sticky;top:48px}
+  .hero-main{padding-left:8%}
+  .hero p{margin-left:46%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="bonhomme">
+    <ellipse cx="60" cy="161" rx="46" ry="6" fill="#E2E8F2" opacity=".18"/>
+    <g class="body">
+      <path d="M36 92L8 72M17 78l-1-12M17 78l-12 1M84 92l28-20M103 78l1-12M103 78l12 1" fill="none" stroke="#8A6A4C" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="128" r="34" fill="#E9EDF3"/>
+      <circle cx="60" cy="88" r="26" fill="#EEF1F6"/>
+      <circle cx="60" cy="51" r="21" fill="#F2F0EC"/>
+      <path d="M40 66q20 12 40 0l2 9q-22 13-44 0zM70 74l10 27-11 3-6-28z" fill="#8F2D3E"/>
+      <g fill="#1B1F24"><circle cx="52" cy="48" r="2.6"/><circle cx="68" cy="48" r="2.6"/><circle cx="60" cy="88" r="2.8"/><circle cx="60" cy="99" r="2.8"/></g>
+      <path d="M60 54l19 4-19 3z" fill="#D98A4E"/>
+      <path d="M51 61q9 6 18 0" fill="none" stroke="#1B1F24" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M41 36C44 14 62 3 78 10c9 4 14 12 15 20l-9 1c-2-6-5-9-9-9l4 14z" fill="#A23447"/>
+      <rect x="37" y="31" width="46" height="10" rx="5" fill="#F2F0EC"/>
+      <circle cx="90" cy="33" r="7" fill="#F2F0EC"/>
+    </g>
+  </g>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="warm"><stop offset="0" stop-color="#D9B77A" stop-opacity=".38"/><stop offset="1" stop-color="#D9B77A" stop-opacity="0"/></radialGradient></defs></svg>
+<div class="grain" aria-hidden="true"></div>
+<noscript><p style="position:relative;z-index:60;padding:32px">Active JavaScript pour ouvrir la page.</p></noscript>
+
+<div class="curtain" id="curtain">
+  <svg class="garland" aria-hidden="true"></svg>
+  <p class="mono" data-t="intro.date"></p>
+  <h1 data-t="intro.titre"></h1>
+  <svg class="sprig" aria-hidden="true"></svg>
+  <button type="button" class="open-btn" id="open" data-t="intro.bouton"></button>
+  <div class="pair " aria-hidden="true"><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div></div>
+</div>
+
+<main id="site" inert>
+  <header class="hero wrap">
+    <div class="hero-top mono"><span data-t="hero.coinGauche"></span><span data-t="hero.coinDroit"></span></div>
+    <div class="garland-box"><svg class="garland" aria-hidden="true"></svg></div>
+    <div class="hero-main">
+      <h2 tabindex="-1" id="heroTitle"><span data-t="hero.ligne1"></span><em data-t="prenom"></em></h2>
+      <p data-t="hero.phrase"></p>
+    </div>
+    <div class="pair " aria-hidden="true"><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div></div>
+    <a class="scroll mono" href="#mot"><span data-t="hero.scroll"></span><i aria-hidden="true"></i></a>
+  </header>
+
+  <section id="mot" class="wrap">
+    <div class="grid">
+      <h2 class="label mono reveal" data-t="lettre.label"></h2>
+      <article class="letter reveal">
+        <p class="greet" data-t="lettre.debut"></p>
+        <div id="letterBody"></div>
+        <p class="sign" data-t="lettre.signature"></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="grid">
+      <h2 class="label mono reveal" data-t="liste.label"></h2>
+      <ol class="list" id="list"></ol>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="grid">
+      <h2 class="label mono reveal" data-t="invitations.label"></h2>
+      <div>
+        <p class="intro reveal" data-t="invitations.chapeau"></p>
+        <div class="tickets" id="tickets"></div>
+        <p class="hint mono reveal" data-t="invitations.astuce"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="ps reveal">
+      <svg class="sprig" aria-hidden="true"></svg>
+      <span class="mono" data-t="ps.label"></span>
+      <p data-t="ps.texte"></p>
+      <div class="pair end" aria-hidden="true"><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div></div>
+    </div>
+  </section>
+
+  <div class="pair sides" aria-hidden="true"><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div><div><svg class="snowman" viewBox="0 0 120 170"><use href="#bonhomme"/></svg></div></div>
+
+  <footer>
+    <div class="wrap">
+      <span class="bye"><span data-t="footer.message"></span><span class="heart" aria-hidden="true">♡</span></span>
+      <span class="mono" data-t="footer.date"></span>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   TOUS LES TEXTES SONT ICI. Modifie ce que tu veux entre les
+   guillemets, puis enregistre. Ne touche pas aux noms à gauche.
+   ============================================================ */
+const CONTENT = {
+  // Son prénom (affiché en grand, en italique)
+  prenom: "Leya",
+
+  // Écran d'ouverture
+  intro: { date: "25 décembre 2026", titre: "Pour Leya", bouton: "Ouvrir" },
+
+  // Haut de page
+  hero: {
+    coinGauche: "25.12.26",
+    coinDroit: "De Sam",
+    ligne1: "Joyeux Noël,",
+    phrase: "J’avais juste envie de te faire un truc un peu plus perso qu’un simple message.",
+    scroll: "Descends"
+  },
+
+  // La lettre (une ligne entre guillemets = un paragraphe)
+  lettre: {
+    label: "01 — Note",
+    debut: "Leya,",
+    paragraphes: [
+      "Je suis pas le meilleur pour les grands discours, donc je vais faire simple : je tiens vraiment beaucoup à toi.",
+      "J’aime la personne que t’es. Ton caractère, ton humour qui sort toujours au bon moment (ou pas, et c’est encore mieux), et le fait que tu restes vraie. Tu fais pas semblant, et ça compte pour moi plus que ce que je dis d’habitude.",
+      "Ce que j’aimerais surtout, c’est qu’on se prenne plus de moments posés tous les deux. En direct, sans faire trois trucs à côté, sans un œil sur le téléphone. Juste toi et moi, même pour parler de rien pendant deux heures.",
+      "Voilà. Je voulais que tu l’aies écrit quelque part, pour pouvoir le relire quand t’en as envie."
+    ],
+    signature: "— Sam"
+  },
+
+  // Ce que j'aime chez toi (ajoute ou retire des lignes librement)
+  liste: {
+    label: "02 — Quelques trucs que j’apprécie",
+    points: [
+      { titre: "Ton style", texte: "Sombre, assumé, et ce petit côté mignon quand tu t’y mets qui te va vraiment bien." },
+      { titre: "Ton côté franc et entier", texte: "T’as pas de filtre inutile. Même si on n’a pas toujours le même rythme, j’apprécie vraiment ce côté vrai." },
+      { titre: "Ton niveau sur les jeux", texte: "Toujours sympa de te voir détruire des lobbies pendant que j’essaie juste de suivre." },
+      { titre: "Passer du temps ensemble", texte: "Discuter, rire, regarder un truc sans rien faire d’autre à côté." }
+    ]
+  },
+
+  // Les billets
+  invitations: {
+    label: "03 — Pour la suite",
+    chapeau: "Histoire qu’on se trouve de vrais moments posés rien que nous deux.",
+    numero: "Invitation N°",
+    mention: "Pour deux",
+    bouton: "Garder cette option",
+    retenu: "✓ Retenu — envoie-moi un message quand t’es dispo",
+    astuce: "Tu peux en garder plusieurs. Retouche pour enlever.",
+    billets: [
+      { titre: "Soirée série / film", texte: "Un épisode de From ou un film de ton choix, lancés ensemble et commentés en direct." },
+      { titre: "Un vrai appel tranquille", texte: "Rien d’autre à côté : juste parler de tout et de rien, sans regarder l’heure." },
+      { titre: "Session duo", texte: "Une game sur Valorant ou un jeu co-op chill dès que ton PC est prêt." },
+      { titre: "Au choix", texte: "Tu décides ce qu’on fait, quand ça t’arrange." }
+    ]
+  },
+
+  // Le mot de la fin
+  ps: {
+    label: "P.S.",
+    texte: "Le vrai petit cadeau est sur Discord — j’ai trouvé une déco bonhomme de neige toute simple qui collait bien à ta photo de profil de Noël. J’espère qu’elle te plaira."
+  },
+
+  footer: { message: "Joyeux Noël, Leya.", date: "25 · 12 · 2026" }
+};
+
+/* ============ Fonctionnement (pas besoin d'y toucher) ============ */
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  const pad = (n) => String(n).padStart(2, "0");
+
+  document.querySelectorAll("[data-t]").forEach((n) => {
+    n.textContent = n.dataset.t.split(".").reduce((o, k) => o[k], CONTENT);
+  });
+
+  CONTENT.lettre.paragraphes.forEach((p) => $("#letterBody").append(el("p", "", p)));
+
+  CONTENT.liste.points.forEach((p, i) => {
+    const li = el("li", "reveal");
+    const body = el("div", "shift");
+    body.append(el("h3", "", p.titre), el("p", "", p.texte));
+    li.append(el("span", "idx mono", pad(i + 1)), body);
+    $("#list").append(li);
+  });
+
+  // Billets, avec choix gardés sur son appareil
+  const KEY = "noel-leya-2026";
+  const inv = CONTENT.invitations;
+  let saved = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(raw)) saved = raw;
+  } catch (e) {}
+  const kept = new Set(saved);
+
+  inv.billets.forEach((b, i) => {
+    const card = el("article", "ticket reveal");
+    const head = el("div", "ticket-head mono");
+    head.append(el("span", "", inv.numero + pad(i + 1)), el("span", "", inv.mention));
+    const body = el("div", "ticket-body");
+    body.append(el("h3", "", b.titre), el("p", "", b.texte));
+    const tear = el("div", "tear");
+    const btn = el("button", "keep");
+    btn.type = "button";
+    const paint = () => {
+      const on = kept.has(i);
+      card.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? inv.retenu : inv.bouton;
+    };
+    btn.addEventListener("click", () => {
+      kept.has(i) ? kept.delete(i) : kept.add(i);
+      try { localStorage.setItem(KEY, JSON.stringify([...kept])); } catch (e) {}
+      paint();
+    });
+    paint();
+    card.append(head, body, tear, btn);
+    $("#tickets").append(card);
+  });
+
+  // Apparitions au scroll
+  const reveals = document.querySelectorAll(".reveal");
+  const startReveals = () => {
+    if (!("IntersectionObserver" in window)) {
+      reveals.forEach((n) => n.classList.add("in"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+    reveals.forEach((n) => io.observe(n));
+  };
+
+  // Rideau
+  $("#open").addEventListener("click", () => {
+    window.scrollTo(0, 0);
+    $("#curtain").classList.add("gone");
+    $("#site").removeAttribute("inert");
+    $("#site").classList.add("visible");
+    document.body.classList.remove("locked");
+    startReveals();
+    $("#heroTitle").focus({ preventScroll: true });
+    $("#heroTitle").style.outline = "none";
+  });
+
+  $(".scroll").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("#mot").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
+  });
+
+  // Guirlandes
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (parent, tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.append(n);
+    return n;
+  };
+  const garlands = () => document.querySelectorAll(".garland").forEach((g) => {
+    const width = g.parentElement.clientWidth;
+    const count = Math.max(2, Math.round(width / 260));
+    const span = width / count;
+    g.replaceChildren();
+    for (let i = 0; i < count; i++) {
+      const x = i * span;
+      svg(g, "path", { d: `M${x} 8 Q${x + span / 2} 76 ${x + span} 8`, fill: "none", stroke: "#5E7F6B", "stroke-width": "1.25" });
+      for (let j = 1; j <= 4; j++) {
+        const t = j / 5;
+        const bx = x + span * t;
+        const by = 8 + 136 * t * (1 - t) + 7;
+        const delay = `animation-delay:-${((i * 4 + j) * 0.7) % 4.5}s`;
+        svg(g, "line", { x1: bx, y1: by - 7, x2: bx, y2: by - 3, stroke: "#5E7F6B" });
+        svg(g, "circle", { cx: bx, cy: by, r: 16, class: "halo", style: delay });
+        svg(g, "ellipse", { cx: bx, cy: by, rx: 2.4, ry: 3.6, class: "bulb", style: delay });
+      }
+    }
+  });
+
+  // Branches de sapin au trait
+  document.querySelectorAll(".sprig").forEach((s) => {
+    s.setAttribute("viewBox", "0 0 150 56");
+    let d = "M6 28H144";
+    for (let i = 0; i < 6; i++) {
+      const a = 18 + i * 10, len = 6 + i * 1.8;
+      d += `M${a} 28l${-len} ${-len}M${a} 28l${-len} ${len}`;
+      d += `M${150 - a} 28l${len} ${-len}M${150 - a} 28l${len} ${len}`;
+    }
+    svg(s, "path", { d });
+    svg(s, "circle", { cx: 75, cy: 28, r: 4, fill: "#8F2D3E", stroke: "none" });
+  });
+
+  garlands();
+  window.addEventListener("resize", garlands);
+
+  // Neige
+  const canvas = $("#snow");
+  const ctx = canvas.getContext("2d");
+  const flake = document.createElement("canvas");
+  flake.width = flake.height = 32;
+  const f = flake.getContext("2d");
+  const g = f.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, "rgba(226,232,242,1)");
+  g.addColorStop(0.35, "rgba(226,232,242,.55)");
+  g.addColorStop(1, "rgba(226,232,242,0)");
+  f.fillStyle = g;
+  f.fillRect(0, 0, 32, 32);
+
+  let w = 0, h = 0, flakes = [], raf = 0, last = 0;
+
+  const makeFlake = () => {
+    const depth = Math.random();
+    const crystal = Math.random() < 0.14;   // quelques vrais flocons à 6 branches
+    return {
+      crystal,
+      angle: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 0.7,
+      x: Math.random() * w,
+      y: Math.random() * h,
+      drift: 4 + depth * 12,
+      size: crystal ? 9 + depth * 7 : 3 + depth * 7,
+      speed: 38 + depth * 70,          // pixels par seconde
+      alpha: crystal ? 0.3 + depth * 0.25 : 0.25 + depth * 0.45,
+      phase: Math.random() * Math.PI * 2
+    };
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of flakes) {
+      ctx.globalAlpha = p.alpha;
+      const x = p.x + Math.sin(p.phase) * 18;
+      if (!p.crystal) { ctx.drawImage(flake, x, p.y, p.size, p.size); continue; }
+      ctx.save();
+      ctx.translate(x, p.y);
+      ctx.rotate(p.angle);
+      ctx.strokeStyle = "#E2E8F2";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      const r = p.size / 2;
+      for (let k = 0; k < 6; k++) {
+        ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+        ctx.moveTo(-r * 0.28, -r * 0.82); ctx.lineTo(0, -r * 0.55); ctx.lineTo(r * 0.28, -r * 0.82);
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  const resize = () => {
+    const nw = canvas.clientWidth, nh = canvas.clientHeight;
+    // La barre d'adresse mobile change la hauteur : on ne redistribue la neige que si la largeur change
+    const rebuild = nw !== w;
+    w = nw; h = nh;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (rebuild) flakes = Array.from({ length: Math.min(260, Math.round(w * h / 3600)) }, makeFlake);
+    draw();
+  };
+
+  const tick = (t) => {
+    const dt = Math.min((t - last) / 1000, 0.05);
+    last = t;
+    for (const p of flakes) {
+      p.y += p.speed * dt;
+      p.x += p.drift * dt;
+      if (p.x > w + 24) p.x = -24;
+      p.phase += dt * 0.8;
+      p.angle += p.spin * dt;
+      if (p.y > h + 16) { p.y = -16; p.x = Math.random() * w; }
+    }
+    draw();
+    raf = requestAnimationFrame(tick);
+  };
+
+  const run = () => {
+    cancelAnimationFrame(raf);
+    if (reduced.matches || document.hidden) { draw(); return; }
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", run);
+  if (reduced.addEventListener) reduced.addEventListener("change", run);
+  resize();
+  run();
+})();
+</script>
+</body>
+</html>
